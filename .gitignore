@@ -1,0 +1,108 @@
+# ============================================================
+#  BACKEND – Symfony / Sulu CMS
+# ============================================================
+
+###> symfony/framework-bundle ###
+backend/.env.local
+backend/.env.local.php
+backend/.env.*.local
+backend/config/secrets/prod/prod.decrypt.private.php
+backend/public/bundles/
+backend/var/
+backend/vendor/
+###< symfony/framework-bundle ###
+
+###> phpunit/phpunit ###
+backend/phpunit.xml
+backend/.phpunit.cache/
+###< phpunit/phpunit ###
+
+###> friendsofphp/php-cs-fixer ###
+backend/.php-cs-fixer.php
+backend/.php-cs-fixer.cache
+###< friendsofphp/php-cs-fixer ###
+
+###> phpstan/phpstan ###
+backend/phpstan.neon
+###< phpstan/phpstan ###
+
+###> vincentlanglet/twig-cs-fixer ###
+backend/.twig-cs-fixer.php
+backend/.twig-cs-fixer.cache
+###< vincentlanglet/twig-cs-fixer ###
+
+# Sulu media uploads
+backend/public/uploads/
+
+# Composer phar
+backend/composer.phar
+
+# ============================================================
+#  FRONTEND – Next.js / Node.js
+# ============================================================
+
+# Dependencies
+frontend/node_modules/
+frontend/.pnp
+frontend/.pnp.js
+frontend/.yarn/
+
+# Next.js build output
+frontend/.next/
+frontend/out/
+
+# Production build
+frontend/build/
+
+# Env files
+frontend/.env
+frontend/.env.local
+frontend/.env.development.local
+frontend/.env.test.local
+frontend/.env.production.local
+
+# Next.js cache
+frontend/.swc/
+
+# TypeScript
+frontend/*.tsbuildinfo
+frontend/next-env.d.ts
+
+# ============================================================
+#  SHARED / TOOLS
+# ============================================================
+
+# IDEs
+.idea/
+.vscode/
+*.iml
+*.sublime-workspace
+*.sublime-project
+
+# OS
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Docker overrides (local)
+docker-compose.override.yml
+compose.override.yaml
+
+# Secrets / keys
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Misc
+*.bak
+*.tmp
+*.swp
+*~
