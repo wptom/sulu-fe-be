@@ -1,0 +1,29 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply text-gray-800 bg-white antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold leading-tight;
+  }
+
+  a {
+    @apply text-brand-600 hover:text-brand-700 transition-colors;
+  }
+}
+
+@layer components {
+  .prose-sulu {
+    @apply prose prose-gray max-w-none
+      prose-headings:text-gray-900
+      prose-a:text-brand-600 prose-a:no-underline hover:prose-a:underline;
+  }
+}

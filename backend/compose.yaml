@@ -1,0 +1,78 @@
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: sulu-app
+    volumes:
+      - .:/var/www/html
+      - vendor-data:/var/www/html/vendor
+    command: >
+      sh -c "composer install --no-interaction --prefer-dist --no-scripts
+      && mkdir -p var && chown -R www-data:www-data var
+      && php-fpm"
+    depends_on:
+      - db
+    environment:
+      - APP_ENV=dev
+      - APP_SECRET=change-me-in-prod-32chars
+      - DATABASE_URL=mysql://sulu:sulu@db:3306/sulu?serverVersion=mariadb-10.11.0
+
+  nginx:
+    image: nginx:alpine
+    container_name: sulu-nginx
+    ports:
+      - "8000:80"
+    volumes:
+      - .:/var/www/html
+      - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf
+    depends_on:
+      - app
+
+  db:
+    image: mariadb:10.11
+    container_name: sulu-db
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: sulu
+      MYSQL_USER: sulu
+      MYSQL_PASSWORD: sulu
+    ports:
+      - "13306:3306"        # volitelně – přístup z hosta
+    volumes:
+      - db-data:/var/lib/mysql
+
+  admin:
+    # volitelně – pokud chceš watch assetů i v Dockeru
+    image: node:20
+    working_dir: /var/www/html/assets/admin
+    volumes:
+      - .:/var/www/html
+    command: sh -c "npm install && npm run watch"
+    depends_on:
+      - app
+
+  frontend:
+    build:
+      context: ../frontend
+      dockerfile: Dockerfile
+    container_name: sulu-frontend
+    ports:
+      - "3000:3000"
+    environment:
+      # Inside the Docker network Next.js reaches Sulu via the nginx container
+      - SULU_API_URL=http://nginx:80
+      # Browser-facing URL for media assets
+      - NEXT_PUBLIC_SULU_MEDIA_URL=http://localhost:8000
+      - SULU_WEBSPACE=website
+      - SULU_DEFAULT_LOCALE=en
+      - SULU_ADMIN_USER=admin
+      - SULU_ADMIN_PASS=admin
+    depends_on:
+      - nginx
+    restart: unless-stopped
+
+volumes:
+  db-data:
+  vendor-data:
