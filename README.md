@@ -30,7 +30,7 @@ Vše běží v jediném Docker Compose stacku definovaném v `backend/compose.ya
 # 1. Přejít do složky backendu (zde je compose.yaml)
 cd backend
 
-# 2. Sestavit a nastartovat všechny služby
+# 2. Sestavit a nastartovat všechny služby (backend + frontend)
 docker compose up -d --build
 
 # 3. Inicializovat Sulu (první spuštění)
@@ -38,6 +38,31 @@ docker compose exec app php bin/adminconsole sulu:build dev --destroy
 ```
 
 > **Poznámka:** Krok 3 vytvoří databázové tabulky, nahraje fixtures a nastaví admin uživatele. Trvá přibližně 1–2 minuty.
+
+Frontend (`sulu-frontend`) se spouští automaticky jako součást Docker Compose stacku. Pokud chceš frontend spustit **lokálně mimo Docker** (rychlejší Hot Reload při vývoji):
+
+```bash
+# V novém terminálu – z kořene projektu
+cd frontend
+
+# Nainstalovat závislosti (jen první spuštění)
+npm install
+
+# Vytvořit lokální env soubor
+cat > .env.local <<'EOF'
+SULU_API_URL=http://localhost:8000
+NEXT_PUBLIC_SULU_MEDIA_URL=http://localhost:8000
+SULU_WEBSPACE=website
+SULU_DEFAULT_LOCALE=en
+SULU_ADMIN_USER=admin
+SULU_ADMIN_PASS=admin
+EOF
+
+# Spustit vývojový server
+npm run dev
+```
+
+> Frontend bude dostupný na http://localhost:3000 a komunikuje s backendem na http://localhost:8000.
 
 ### Přístupy po startu
 
